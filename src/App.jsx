@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './App.css';
 
 const faqs = [
@@ -17,16 +18,33 @@ const faqs = [
 
 function App() {
     return (
-        <div>
-            <Accordion />
+        <div className='app'>
+            <Accordion data={faqs} />
         </div>
     );
 }
 
-function Accordion() {
+function Accordion({ data }) {
     return (
-        <div>
-            <p>Todo...</p>
+        <div className='accordion'>
+            {data.map((item, i) => {
+                return <AccordionItem num={i + 1} title={item.title} text={item.text} key={i + 1} />;
+            })}
+        </div>
+    );
+}
+
+function AccordionItem({ num, title, text }) {
+    const [isOpen, setIsOpen] = useState(false);
+    function handleToggle() {
+        setIsOpen(!isOpen);
+    }
+    return (
+        <div className={`item ${isOpen ? 'open' : ''}`} onClick={handleToggle}>
+            <p className='number'>{num}</p>
+            <p className='title'>{title}</p>
+            <p className='icon'>{isOpen ? '➖' : '➕'}</p>
+            {isOpen && <div className='content-box'>{text}</div>}
         </div>
     );
 }

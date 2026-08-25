@@ -1,4 +1,5 @@
 .accordion {
+    background-color: #ffffff;
     width: 700px;
     margin: 100px auto;
     display: flex;
@@ -34,6 +35,7 @@
 }
 
 .content-box {
+    font-size: 18px;
     grid-column: 2 / -1;
     padding-bottom: 16px;
     line-height: 1.6;
@@ -49,12 +51,12 @@
     gap: 12px;
 }
 
-/* OPEN STATE */
 .open {
     border-top: 4px solid #087f5b;
 }
 
 .open .number,
-.open .text {
+.open .text,
+.open .title {
     color: #087f5b;
 }
