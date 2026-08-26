@@ -25,26 +25,43 @@ function App() {
 }
 
 function Accordion({ data }) {
+    const [currentOpen, setCurrentOpen] = useState(1);
     return (
         <div className='accordion'>
             {data.map((item, i) => {
-                return <AccordionItem num={i + 1} title={item.title} text={item.text} key={i + 1} />;
+                return (
+                    <AccordionItem currentOpen={currentOpen} onOpen={setCurrentOpen} num={i} title={item.title} key={i}>
+                        {item.title}
+                        {item.text}
+                    </AccordionItem>
+                );
             })}
+            <AccordionItem
+                currentOpen={currentOpen}
+                onOpen={setCurrentOpen}
+                num={99}
+                title='What does it cost?'
+                key='99'>
+                <ul>
+                    <li>$50 dollars for the first one</li>
+                    <li>$25 for each one thereafter</li>
+                </ul>
+            </AccordionItem>
         </div>
     );
 }
 
-function AccordionItem({ num, title, text }) {
-    const [isOpen, setIsOpen] = useState(false);
+function AccordionItem({ num, title, currentOpen, onOpen, children }) {
+    const isOpen = num === currentOpen;
     function handleToggle() {
-        setIsOpen(!isOpen);
+        onOpen(isOpen ? null : num);
     }
     return (
         <div className={`item ${isOpen ? 'open' : ''}`} onClick={handleToggle}>
             <p className='number'>{num}</p>
             <p className='title'>{title}</p>
             <p className='icon'>{isOpen ? '➖' : '➕'}</p>
-            {isOpen && <div className='content-box'>{text}</div>}
+            {isOpen && <div className='content-box'>{children}</div>}
         </div>
     );
 }
